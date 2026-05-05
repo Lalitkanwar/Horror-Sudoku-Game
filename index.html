@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursed Sudoku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="background-container"></div>
+  <div id="fog"></div>
+
+  <!-- Start Screen -->
+  <div id="start-screen" class="screen active">
+    <h1 class="blood-text flicker">CURSED SUDOKU</h1>
+    <p class="subtitle">Enter if you dare...</p>
+    
+    <div class="difficulty-selector">
+      <button class="btn" data-difficulty="easy">EASY</button>
+      <button class="btn" data-difficulty="medium">MEDIUM</button>
+      <button class="btn" data-difficulty="hard">HARD</button>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen">
+    <header class="game-header">
+      <div class="stat-box">
+        <span class="label">TIME</span>
+        <span id="timer" class="value">00:00</span>
+      </div>
+      <div class="stat-box">
+        <span class="label">MISTAKES</span>
+        <span id="mistakes" class="value blood-text">0 / 3</span>
+      </div>
+      <div class="stat-box">
+        <span class="label">HINTS</span>
+        <span id="hints" class="value">3</span>
+      </div>
+    </header>
+
+    <div class="board-container">
+      <div id="sudoku-board"></div>
+    </div>
+
+    <div class="controls">
+      <div class="numpad">
+        <button class="num-btn">1</button>
+        <button class="num-btn">2</button>
+        <button class="num-btn">3</button>
+        <button class="num-btn">4</button>
+        <button class="num-btn">5</button>
+        <button class="num-btn">6</button>
+        <button class="num-btn">7</button>
+        <button class="num-btn">8</button>
+        <button class="num-btn">9</button>
+      </div>
+      <div class="action-buttons">
+        <button id="btn-erase" class="action-btn">ERASE</button>
+        <button id="btn-hint" class="action-btn">HINT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="game-over-screen" class="screen">
+    <h1 class="blood-text flicker">YOU DIED</h1>
+    <p class="message">The curse consumed you.</p>
+    <button id="btn-restart" class="btn">TRY AGAIN</button>
+  </div>
+
+  <!-- Victory Screen -->
+  <div id="victory-screen" class="screen">
+    <h1 class="flicker" style="color: #ccc;">SURVIVED</h1>
+    <p class="message">For now...</p>
+    <button id="btn-home" class="btn">HOME</button>
+  </div>
+
+  <!-- Jump Scare Overlay -->
+  <div id="jumpscare-overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
